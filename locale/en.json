@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Advisor seat",
+    "description": "On-demand second opinions from a user-selected model at key decisions, with a model-menu advisor row, /advisor selection, usage accounting and Agent Teams sync.",
+    "detail": "docs/DETAIL.md"
+  }
+}

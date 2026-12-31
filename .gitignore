@@ -1,0 +1,5 @@
+# build output is a deliverable; caches and local dependencies are not
+.cache/
+.tmp/
+node_modules/
+*.log

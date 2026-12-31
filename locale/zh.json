@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "顾问席",
+    "description": "在关键决策点把会话交给用户指定的模型做按需审阅；提供模型菜单「顾问」行、/advisor 选择器、用量统计与智能体团队联动。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,16 @@
+# Bundle patch for dsh-advisor-seat.
+# One Host row: the advisor service (tool, /advisor command, policy section,
+# session projection, usage journal and Agent Teams sync).
+- insert:
+    - id: advisor-seat
+      name: dsh-advisor-seat
+      config:
+        defaultEnabled: false
+        maxTranscriptChars: 80000
+        maxOutputTokens: 8000
+        timeoutMs: 180000
+        redaction: true
+        usageJournal: true
+        teamSync: true
+        images: auto
+        maxImages: 12
