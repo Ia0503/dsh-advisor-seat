@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Check tag matches package.json version
+        run: |
+          node -e "const p = require('./package.json'); const expected = 'v' + p.version; if (process.env.GITHUB_REF_NAME !== expected) { console.error('tag ' + process.env.GITHUB_REF_NAME + ' does not match package.json ' + expected); process.exit(1) }"
+
+      - name: Build and verify
+        run: |
+          npm run build
+          npm run verify
+
+      - name: Pack tarball
+        run: npm pack
+
+      - name: Attach tarball to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          ASSET="dsh-advisor-seat-${VERSION}.tgz"
+          test -f "${ASSET}"
+          gh release view "${TAG}" >/dev/null 2>&1 || gh release create "${TAG}" --title "${TAG}" --generate-notes
+          gh release upload "${TAG}" "${ASSET}" --clobber
